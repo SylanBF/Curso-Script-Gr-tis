@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Script Master Roblox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0b0e1a;color:#eaeaff}
+#landing,#loginScreen{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+button{background:#4aa3ff;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+input{padding:10px;border-radius:6px;border:none;width:250px}
+#platform{display:none}
+header{background:#121633;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+#container{display:flex;height:calc(100vh - 60px)}
+#levels{width:260px;background:#0f1330;padding:10px;overflow-y:auto}
+.level{padding:10px;background:#1a1f4a;margin-bottom:6px;border-radius:6px;cursor:pointer}
+.level.done{background:#1f6f4a}
+#content{flex:1;padding:20px;overflow-y:auto}
+.card{background:#15193a;padding:15px;border-radius:10px;margin-bottom:15px}
+textarea{width:100%;height:150px;background:#000;color:#00ff88;padding:10px;border-radius:6px;font-family:monospace}
+</style>
+</head>
+<body>
+
+<div id="landing">
+<h1>🎮 Script Master Roblox</h1>
+<p>Aprenda Script do ZERO e crie seu primeiro jogo 3D em 30 aulas.</p>
+<button onclick="goLogin()">Começar Grátis</button>
+</div>
+
+<div id="loginScreen" style="display:none">
+<h2>Entrar</h2>
+<input id="username" placeholder="Seu nome"><br><br>
+<button onclick="login()">Entrar</button>
+</div>
+
+<div id="platform">
+<header>Curso Profissional de Script Roblox</header>
+<div id="container">
+<div id="levels"></div>
+<div id="content">
+<h2 id="title"></h2>
+<div class="card" id="objective"></div>
+<div class="card" id="explanation"></div>
+<div class="card"><b>🧱 Jogo 3D:</b> Baseplate + desafio do level</div>
+<div class="card">
+<b>💻 Editor de Script</b>
+<textarea id="code"></textarea>
+</div>
+<button onclick="complete()">✅ Concluir Level</button>
+</div>
+</div>
+</div>
+
+<script>
+function goLogin(){
+landing.style.display="none"
+loginScreen.style.display="flex"
+}
+function login(){
+localStorage.setItem("user",username.value)
+start()
+}
+function start(){
+landing.style.display="none"
+loginScreen.style.display="none"
+platform.style.display="block"
+}
+if(localStorage.getItem("user"))start()
+
+const lessons=[
+{t:"Level 1 - O que é Script",o:"Entender o que é script.",e:"Script é dar ordens para o jogo. O jogo lê e executa.",c:'print("Olá Roblox!")'},
+{t:"Level 2 - Variáveis",o:"Guardar valores.",e:"Variáveis são caixas que guardam informações.",c:"local pontos=0\nprint(pontos)"},
+{t:"Level 3 - Print",o:"Ver informações.",e:"Print mostra mensagens no Output.",c:'print("Teste")'},
+{t:"Level 4 - If",o:"Tomar decisões.",e:"If executa código se condição for verdadeira.",c:"local x=10\nif x>=10 then\n print('OK')\nend"},
+{t:"Level 5 - Else",o:"Outra decisão.",e:"Else executa quando if falha.",c:"local x=5\nif x>=10 then\n print('Sim')\nelse\n print('Não')\nend"},
+{t:"Level 6 - Wait",o:"Usar tempo.",e:"Wait pausa o script.",c:"wait(3)\nprint('Depois')"},
+{t:"Level 7 - Revisão",o:"Usar tudo.",e:"Misture variáveis, if e print.",c:"local p=10\nif p==10 then print('Ok') end"},
+{t:"Level 8 - Eventos",o:"Detectar ações.",e:"Eventos disparam quando algo acontece.",c:"script.Parent.Touched:Connect(function() end)"},
+{t:"Level 9 - Touched",o:"Detectar toque.",e:"Touched detecta contato.",c:"script.Parent.Touched:Connect(function(hit)\n print(hit.Name)\nend)"},
+{t:"Level 10 - PlayerAdded",o:"Detectar jogador.",e:"PlayerAdded roda quando alguém entra.",c:"game.Players.PlayerAdded:Connect(function(p)\n print(p.Name)\nend)"},
+{t:"Level 11 - CharacterAdded",o:"Detectar personagem.",e:"Detecta quando personagem nasce.",c:"player.CharacterAdded:Connect(function(c) end)"},
+{t:"Level 12 - Mover Part",o:"Mover objetos.",e:"Alterar posição de partes.",c:"script.Parent.Position+=Vector3.new(0,5,0)"},
+{t:"Level 13 - Dano",o:"Machucar jogador.",e:"Humanoid recebe dano.",c:"humanoid:TakeDamage(10)"},
+{t:"Level 14 - Teleporte",o:"Mover jogador.",e:"Mude posição do personagem.",c:"char.HumanoidRootPart.CFrame=CFrame.new(0,10,0)"},
+{t:"Level 15 - Checkpoint",o:"Salvar posição.",e:"Guardar spawn.",c:"player.RespawnLocation=script.Parent"},
+{t:"Level 16 - GUI",o:"Mostrar interface.",e:"GUI aparece na tela.",c:"print('GUI')"},
+{t:"Level 17 - Botão",o:"Interação GUI.",e:"Botões executam código.",c:"button.MouseButton1Click:Connect(function() end)"},
+{t:"Level 18 - Pontos",o:"Sistema simples.",e:"Somar pontos.",c:"pontos+=1"},
+{t:"Level 19 - Moedas",o:"Coletáveis.",e:"Moedas dão pontos.",c:"coins+=1"},
+{t:"Level 20 - DataStore",o:"Salvar dados.",e:"Guardar progresso.",c:"DataStore:SetAsync()"},
+{t:"Level 21 - Respawn",o:"Voltar certo.",e:"Respawn correto.",c:"player:LoadCharacter()"},
+{t:"Level 22 - Organização",o:"Scripts certos.",e:"Colocar script no lugar certo.",c:"-- organização"},
+{t:"Level 23 - Sistema Completo",o:"Tudo junto.",e:"Sistema funcionando.",c:"-- sistema"},
+{t:"Level 24 - Planejamento",o:"Planejar jogo.",e:"Escolher tipo.",c:"-- plano"},
+{t:"Level 25 - Mapa",o:"Construir mapa.",e:"Criar cenário.",c:"-- mapa"},
+{t:"Level 26 - Gameplay",o:"Jogabilidade.",e:"Obstáculos.",c:"-- gameplay"},
+{t:"Level 27 - Moedas Final",o:"Sistema final.",e:"Moedas reais.",c:"-- moedas"},
+{t:"Level 28 - GUI Final",o:"Interface final.",e:"HUD completo.",c:"-- gui"},
+{t:"Level 29 - Polimento",o:"Corrigir erros.",e:"Melhorar jogo.",c:"-- polimento"},
+{t:"Level 30 - Publicação",o:"Publicar jogo.",e:"Subir no Roblox.",c:"-- final"}
+]
+
+const levels=document.getElementById("levels")
+lessons.forEach((l,i)=>{
+let d=document.createElement("div")
+d.className="level"
+d.innerText=l.t
+d.onclick=()=>load(i)
+levels.appendChild(d)
+})
+
+function load(i){
+title.innerText=lessons[i].t
+objective.innerHTML="<b>🎯 Objetivo:</b> "+lessons[i].o
+explanation.innerHTML="<b>📘 Explicação:</b> "+lessons[i].e
+code.value=lessons[i].c
+current=i
+}
+
+let current=0
+function complete(){
+let done=JSON.parse(localStorage.getItem("done")||"[]")
+if(!done.includes(current)){done.push(current)}
+localStorage.setItem("done",JSON.stringify(done))
+document.querySelectorAll(".level")[current].classList.add("done")
+alert("Level concluído!")
+}
+</script>
+
+</body>
+</html>
